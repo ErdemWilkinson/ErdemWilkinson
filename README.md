@@ -1,8 +1,10 @@
 # Erdem Aslan
 
+[Website](https://erdemwilkinson.github.io/) · [LinkedIn](https://www.linkedin.com/in/erdem-aslan-89a29b278/) · [Hugging Face](https://huggingface.co/inviolus)
+
 Embedded and TinyML developer. I write ESP32 firmware in C (ESP-IDF) and train small int8 models that fit on microcontrollers. I also build web and mobile apps.
 
-I started with Arduino in the national "Kod Adı 2023" project. These days I'm working on a Turkish OCR model, a person detector for search-and-rescue drones and a handheld multi-tool on the ESP32-C6. My READMEs say what has been measured and what hasn't.
+I started with Arduino in the national "Kod Adı 2023" project. These days I'm working on a Turkish OCR model, a person detector and a search policy for search-and-rescue drones, a local tool for cutting attention heads in language models, and a handheld multi-tool on the ESP32-C6. My READMEs say what has been measured and what hasn't.
 
 ## Main projects
 
@@ -17,6 +19,12 @@ Finds people in drone images, built and trained from scratch: 197 KB as int8 (v3
 
 **[VoxScout](https://github.com/ErdemWilkinson/VoxScout)** · [Hugging Face](https://huggingface.co/inviolus/VoxScout)
 VoxHOD's larger sibling, for a ground station or as a second stage rather than a microcontroller. It is built on Google's EfficientNet-B0 (ImageNet weights, Apache 2.0) with VoxHOD's head, data and training code, so it is a separate project. As a 5.2 MB int8 file it raises 4 to 5 times fewer false alarms than the VoxHOD nano recipe at the same recall. Device speed is not measured yet.
+
+**[Posibrain](https://github.com/ErdemWilkinson/Posibrain)** · [Hugging Face](https://huggingface.co/inviolus/Posibrain)
+A search policy for a rescue drone, learned from scratch in a fast simulation: a small CNN trained with PPO that searches a 1 km forest map without knowing where the person is. It is 60.8 KB as int8 (a half-width variant is 21.8 KB) and finds the person in 83.2% of held-out simulated episodes, against 80.6% for the best hand-written rule, so "slightly better than a tuned rule". Everything is simulation; nothing ran on a drone or a microcontroller. Multi-drone, a success-probability head and pruning did not work and are written up as failures.
+
+**[Neshter](https://github.com/ErdemWilkinson/neshter)**
+A 100% local tool (no cloud API, no account, no telemetry) that loads Llama, Qwen2 and Gemma2 models from your own computer, shows which attention heads and behavior directions do what, measures and silences selected parts, and saves the result as a new GGUF-compatible model. Each cut is measured against 30 layer-matched random head sets; on SmolLM2-135M, cutting two heads drops the probability of "Paris" from 48% to 20%. There is an Android app that runs the model on the device.
 
 ## Other projects
 
@@ -45,4 +53,4 @@ Turkish (native), English (professional). Outside of code I play Space Station 1
 
 **Licenses:** code in InviolusOCR, VoxHOD and VoxScout is Apache 2.0 with a NOTICE file (earlier commits MIT); other repositories are MIT. Model weights keep the terms of their training data: VoxHOD is CC BY 4.0, VoxScout is CC BY 4.0 (its backbone is Google's EfficientNet-B0, Apache 2.0), VoxHOD-NC is CC BY-NC 4.0 and InviolusOCR is CC BY-NC-SA 4.0 (see each MODEL_LICENSE.md).
 
-I'm open to internships, junior roles, freelance work and collaborations. The easiest way to reach me is here on GitHub.
+I'm open to internships, junior roles, freelance work and collaborations. The easiest way to reach me is here on GitHub, on [LinkedIn](https://www.linkedin.com/in/erdem-aslan-89a29b278/) or through my [website](https://erdemwilkinson.github.io/).

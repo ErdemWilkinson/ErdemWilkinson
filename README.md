@@ -49,7 +49,7 @@ Built "Onaylı Emlak", a real-estate app (Expo, Firebase, iyzico).
 
 Karadeniz Technical University, Associate Degree in Computer Programming, Trabzon
 
-Turkish (native), English (professional). Outside of code I play Space Station 13.
+Turkish (native), English (professional).
 
 **Licenses:** code in InviolusOCR, VoxHOD and VoxScout is Apache 2.0 with a NOTICE file (earlier commits MIT); other repositories are MIT. Model weights keep the terms of their training data: VoxHOD is CC BY 4.0, VoxScout is CC BY 4.0 (its backbone is Google's EfficientNet-B0, Apache 2.0), VoxHOD-NC is CC BY-NC 4.0 and InviolusOCR is CC BY-NC-SA 4.0 (see each MODEL_LICENSE.md).
 

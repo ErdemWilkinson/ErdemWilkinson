@@ -20,7 +20,7 @@ Finds people in drone images, built and trained from scratch: 197 KB as int8 (v3
 **[VoxScout](https://github.com/ErdemWilkinson/VoxScout)** · [Hugging Face](https://huggingface.co/inviolus/VoxScout)
 VoxHOD's larger sibling, for a ground station or as a second stage rather than a microcontroller. It is built on Google's EfficientNet-B0 (ImageNet weights, Apache 2.0) with VoxHOD's head, data and training code, so it is a separate project. As a 5.2 MB int8 file it raises 4 to 5 times fewer false alarms than the VoxHOD nano recipe at the same recall. Device speed is not measured yet.
 
-**[Posibrain](https://github.com/ErdemWilkinson/Posibrain)** · [Hugging Face](https://huggingface.co/inviolus/Posibrain)
+**[Flâneur](https://github.com/ErdemWilkinson/Flaneur)** · [Hugging Face](https://huggingface.co/inviolus/Flaneur)
 A search policy for a rescue drone, learned from scratch in a fast simulation: a small CNN trained with PPO that searches a 1 km forest map without knowing where the person is. It is 60.8 KB as int8 (a half-width variant is 21.8 KB) and finds the person in 83.2% of held-out simulated episodes, against 80.6% for the best hand-written rule, so "slightly better than a tuned rule". Everything is simulation; nothing ran on a drone or a microcontroller. Multi-drone, a success-probability head and pruning did not work and are written up as failures.
 
 **[Neshter](https://github.com/ErdemWilkinson/neshter)**

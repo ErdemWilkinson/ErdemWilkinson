@@ -29,7 +29,7 @@ I started with Arduino in the national "Kod Adı 2023" project. These days I'm w
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-inviolus%2FPerchNet-FFD21E?style=flat-square&logo=huggingface&logoColor=000)](https://huggingface.co/inviolus/PerchNet)
 ![Target](https://img.shields.io/badge/Target-ESP32--P4_%C2%B7_S3-E7352C?style=flat-square&logo=espressif&logoColor=white)
 ![Size](https://img.shields.io/badge/INT8-33.5--85.6_KB-1D4ED8?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-4B5563?style=flat-square)
+![License](https://img.shields.io/badge/License-Apache_2.0-4B5563?style=flat-square)
 
 Shadow-aware micro landing-zone segmentation (`160×160 → 40×40×3` safety map) for drones on final approach (`<= 10–15 m` AGL), exported with static `batch=1` and `esp-tflite-micro` native INT8 ops only.
 - **v0.3-BlindSafe:** adds a latent self-sun estimation head, 60% `sun_meta=0` modality dropout, `RGB565` camera quantization noise, and QAT to eliminate sensor-loss collapse. `PerchNet-FiLM v0.3` (`85.6 KB`) reaches **83.35% TRUE / 81.56% BLIND mIoU** (`100.0%` 4×4 pad); `PerchNet-Nano v0.3` (`64.6 KB`) reaches **81.08% TRUE / 79.53% BLIND mIoU** (`4.69%` TRUE / `5.35%` BLIND false-safe).
@@ -76,7 +76,7 @@ Compact full-int8 CNN-CTC recognizer for a single horizontal line of printed Tur
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-inviolus%2FDictarisASR-FFD21E?style=flat-square&logo=huggingface&logoColor=000)](https://huggingface.co/inviolus/DictarisASR)
 ![Target](https://img.shields.io/badge/Target-ESP32--P4_%C2%B7_S3_%C2%B7_C6-E7352C?style=flat-square&logo=espressif&logoColor=white)
 ![Size](https://img.shields.io/badge/INT8_QAT-165--261_KB-1D4ED8?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-4B5563?style=flat-square)
+![License](https://img.shields.io/badge/License-Apache_2.0-4B5563?style=flat-square)
 
 Offline Turkish speech recognition and whispered command-classification pipeline:
 - **Open-vocabulary Conv1D-CTC (`v2 / v2.5`, frozen for deployment):** trained from scratch on public Turkish speech corpora and quantized with native `Conv1D -> Conv2D` QAT: `v2.5 Large QAT` (`261.1 KB`, **26.06%** INT8 CER on FLEURS, `30.05%` Common Voice, `32.29%` MediaSpeech) and `v2 Flagship c96 QAT` (`165.3 KB`, **29.75%** FLEURS). Verified faster than real time on **ESP32-P4** (`630.5 ms` / **6.34× RT** on 4 s audio), **ESP32-S3 N16R8** (`7.39× RT` c56 on 4 s; `2.61× RT` c96 QAT and `1.48× RT` Large QAT on 8 s), and **PSRAM-less ESP32-C6** (`1.58× RT` c96 QAT on 8 s). Frozen because character-level CTC without an LM still has `~70–85%` WER.
@@ -85,6 +85,7 @@ Offline Turkish speech recognition and whispered command-classification pipeline
 ### [dreamcycle](https://github.com/ErdemWilkinson/dreamcycle)
 ![Focus](https://img.shields.io/badge/Local_LLMs-Air--Gapped_Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Track](https://img.shields.io/badge/STaR--SFT-12%25_%E2%86%92_56%25_holdout-0F766E?style=flat-square)
+![License](https://img.shields.io/badge/License-Apache_2.0-4B5563?style=flat-square)
 
 An air-gapped Docker harness for local LLMs (`internal`, read-only filesystem, non-root, `cap_drop: ALL`) that verifies outputs deterministically and exports strict on-policy training pairs. In the Code Arena track, sampling `Qwen2.5-Coder-7B-Instruct` (Q4_K_M) on an RTX 4050 across 150 train tasks (Best-of-4, 3 s unit-test timeout) raised `pass@1` from `26.0%` to `49.3%` `pass@4` and yielded 65 verified pairs with zero synthetic rows. On 50 unseen holdout tasks (Kaggle T4, Unsloth 4-bit QLoRA), pure DPO was neutral (`6/50` to `6/50`), while STaR-SFT on the verified `chosen` solutions went from `6/50` (`12.0%`) to `28/50` (`56.0%`). Those holdout tasks are in-distribution across the same 8 algorithmic families; cross-benchmark regression (HumanEval/MBPP) isn't checked yet. Also includes a SymPy 1.14.0 symbolic math audit loop.
 
@@ -147,6 +148,6 @@ Karadeniz Technical University, Associate Degree in Computer Programming, Trabzo
 
 Turkish (native), English (professional).
 
-**Licenses:** code in `Flâneur`, `VoxScout` and `Neshter` is Apache 2.0 (with `NOTICE` files where applicable); `PerchNet`, `VoxHOD`, `InviolusOCR`, `DictarisASR` and other repositories are MIT. Model weights keep the terms of their training data: `PerchNet` and `DictarisASR` are MIT, `Flâneur` and `VoxHOD-Offshore` (SeaDronesSee CC0 1.0) are Apache 2.0, `VoxHOD` (Terra), `VoxHOD-Subsea` and `VoxScout` (EfficientNet-B0 Apache 2.0 backbone) are CC BY 4.0, `VoxHOD-NC` is CC BY-NC 4.0 and `InviolusOCR` is CC BY-NC-SA 4.0 (see each `MODEL_LICENSE.md`).
+**Licenses:** code in all AI repositories (`PerchNet`, `VoxHOD`, `VoxHOD-NC`, `VoxScout`, `Flâneur`, `InviolusOCR`, `DictarisASR`, `dreamcycle`, `Neshter`) is **Apache 2.0** (with `NOTICE` files; earlier commits MIT); other repositories are MIT. Model weights keep the terms of their training data: `PerchNet`, `Flâneur` and `VoxHOD-Offshore` (SeaDronesSee CC0 1.0) are Apache 2.0, `VoxHOD` (Terra), `VoxHOD-Subsea` and `VoxScout` (EfficientNet-B0 Apache 2.0 backbone) are CC BY 4.0, `VoxHOD-NC` is CC BY-NC 4.0 and `InviolusOCR` is CC BY-NC-SA 4.0 (see each `MODEL_LICENSE.md`).
 
 I'm open to internships, junior roles, freelance work and collaborations. The easiest way to reach me is here on GitHub, on [LinkedIn](https://www.linkedin.com/in/erdem-aslan-89a29b278/) or through my [website](https://erdemwilkinson.github.io/).
